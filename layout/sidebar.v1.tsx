@@ -21,15 +21,16 @@ export function SidebarV1({ sidebar, children }: SidebarV1Props) {
     return <main id="main-content" className="relative z-[var(--layer-content)] min-w-0 flex-1 p-6" tabIndex={-1}>{children}</main>;
   }
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-var(--site-header-height))] w-full max-w-[1440px] items-start px-4 md:px-8">
+    <div className="mx-auto grid min-h-screen w-full max-w-[1440px] grid-cols-1 px-4 pt-[calc(var(--site-header-height)+24px)] md:px-8 lg:grid-cols-[248px_minmax(0,1fr)]">
       {/* If sidebar links need active selection, review ../scripts/activelinkselection.ts before adding that behavior. */}
       <aside
-        className="sticky top-[var(--site-header-height)] z-[var(--layer-sidebar)] hidden h-[calc(100dvh-var(--site-header-height))] basis-[248px] shrink-0 overflow-y-auto overscroll-y-contain border-r border-[hsl(var(--border))] bg-[hsl(var(--background))] pr-4 md:block"
+        className="fixed bottom-0 left-[max(0px,calc((100vw-1440px)/2+32px))] top-0 z-[var(--layer-sidebar)] hidden w-[232px] overflow-y-auto overscroll-y-contain border-r border-[hsl(var(--border))] bg-[hsl(var(--background))] pr-4 pt-[calc(var(--site-header-height)+24px)] lg:block"
         aria-label="Sidebar navigation"
       >
         {sidebar}
       </aside>
-      <main id="main-content" className="relative z-[var(--layer-content)] min-w-0 flex-1 py-8 md:py-10 md:pl-10" tabIndex={-1}>
+      <div className="hidden lg:block" aria-hidden="true" />
+      <main id="main-content" className="relative z-[var(--layer-content)] min-w-0 md:pl-2" tabIndex={-1}>
         {children}
       </main>
     </div>
