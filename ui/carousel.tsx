@@ -207,12 +207,13 @@ CarouselItem.displayName = "CarouselItem"
 const CarouselPrevious = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
->(({ className, variant = "text", size = "icon", ...props }, ref) => {
+>(({ className, type = "ghost", variant = "tertiary", size = "icon", ...props }, ref) => {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
     <Button
       ref={ref}
+      type={type}
       variant={variant}
       size={size}
       disabled={!canScrollPrev}
@@ -229,12 +230,13 @@ CarouselPrevious.displayName = "CarouselPrevious"
 const CarouselNext = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
->(({ className, variant = "text", size = "icon", ...props }, ref) => {
+>(({ className, type = "ghost", variant = "tertiary", size = "icon", ...props }, ref) => {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
     <Button
       ref={ref}
+      type={type}
       variant={variant}
       size={size}
       disabled={!canScrollNext}

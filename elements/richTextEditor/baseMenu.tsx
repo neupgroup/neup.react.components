@@ -16,7 +16,8 @@ interface BaseMenuProps {
   position: BaseMenuPosition;
 }
 
-interface BaseMenuButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface BaseMenuButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  htmlType?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
   active?: boolean;
 }
 
@@ -60,13 +61,13 @@ export function BaseMenuButton({
   children,
   className = '',
   onMouseDown,
-  type = 'button',
+  htmlType = 'button',
   ...props
 }: BaseMenuButtonProps) {
   return (
-    <Button variant="text" size="sm"
+    <Button type="ghost" variant="tertiary" size="sm"
       {...props}
-      type={type}
+      htmlType={htmlType}
       aria-pressed={active}
       data-active={active ? 'true' : undefined}
       onMouseDown={(event) => {
@@ -89,7 +90,8 @@ export function BaseMenuSeparator() {
   return <span className="mx-1 h-6 w-px bg-border" aria-hidden="true" />;
 }
 
-interface BaseMenuOptionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface BaseMenuOptionProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  htmlType?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
   active?: boolean;
   description: string;
   icon: string;
@@ -103,13 +105,13 @@ export function BaseMenuOption({
   icon,
   onMouseDown,
   title,
-  type = 'button',
+  htmlType = 'button',
   ...props
 }: BaseMenuOptionProps) {
   return (
-    <Button variant="text" size="sm"
+    <Button type="ghost" variant="tertiary" size="sm"
       {...props}
-      type={type}
+      htmlType={htmlType}
       aria-pressed={active}
       data-active={active ? 'true' : undefined}
       onMouseDown={(event) => {

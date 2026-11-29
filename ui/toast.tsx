@@ -400,10 +400,10 @@ function getToastConvey(
 
 // Select the semantic button variant used for a toast action.
 function getToastActionVariant(convey: ToastActionConvey) {
-  if (convey === 'danger') return 'sem.danger' as const;
-  if (convey === 'warning') return 'sem.warning' as const;
-  if (convey === 'success') return 'sem.success' as const;
-  return 'sem.informative' as const;
+  if (convey === 'danger') return 'danger' as const;
+  if (convey === 'warning') return 'warning' as const;
+  if (convey === 'success') return 'success' as const;
+  return 'informative' as const;
 }
 
 function VisualToast({
@@ -662,7 +662,7 @@ function VisualToast({
             !action &&
             canDismiss && (
               <ToastButton
-                variant="outlined"
+                type="outlined" variant="primary"
                 htmlType="button"
                 size="sm"
                 className="mt-1 h-7 justify-self-start px-2 text-xs"
@@ -681,7 +681,7 @@ function VisualToast({
                   ([buttonName, convey, destination], actionIndex) => (
                     <ToastButton
                       key={`${buttonName}-${actionIndex}`}
-                      variant={getToastActionVariant(convey)}
+                      type="solid" variant={getToastActionVariant(convey)}
                       htmlType="button"
                       size="sm"
                       className="h-7 px-2 text-xs"

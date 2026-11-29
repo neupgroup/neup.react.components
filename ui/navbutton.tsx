@@ -35,16 +35,18 @@ export type NavButtonProps = ButtonProps & VariantProps<typeof navButtonVariants
 }
 
 const NavButton = React.forwardRef<HTMLButtonElement, NavButtonProps>(
-  ({ className, active, isActive, tooltip: _tooltip, variant, href, ...props }, ref) => {
+  ({ className, active, isActive, tooltip: _tooltip, type, variant, href, ...props }, ref) => {
     const isCurrent = active ?? isActive ?? false
     const navigationClassName = cn(navButtonVariants({ active: isCurrent, className }), isCurrent && 'active')
+    const styleType: ButtonProps['type'] = (type as ButtonProps['type']) ?? 'ghost'
     if (href) {
-      return <LinkButton href={href} variant={variant ?? 'text'} className={navigationClassName} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)} />
+      return <LinkButton href={href} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)} type={styleType as import('@neup/components/styles/button').buttonType} variant={variant ?? 'tertiary'} className={navigationClassName} />
     }
     return (
       <Button
         ref={ref}
-        variant={variant ?? 'text'}
+        type={styleType}
+        variant={variant ?? 'tertiary'}
         data-active={isCurrent || undefined}
         className={navigationClassName}
         {...props}

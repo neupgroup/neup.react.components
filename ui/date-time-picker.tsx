@@ -343,8 +343,8 @@ export function DateTimePicker({
               Back to calendar
             </button>
             <Button
-              variant="text"
-              type="button"
+              type="ghost" variant="tertiary"
+              htmlType="button"
               disabled={!date && !time}
               onClick={() => onComplete(date, time)}
               className="inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary disabled:opacity-50"

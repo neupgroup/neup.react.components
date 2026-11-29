@@ -9,7 +9,7 @@ const requiredPackages = [
   "react:^19.2.4"
 ] as const;
 
-type LinkButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
+type LinkButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'type'> & {
   href?: string;
   takesTo?: string;
   backsTo?: string;
@@ -19,8 +19,8 @@ type LinkButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   postIcon?: ReactNode;
 } & ButtonStyleProps;
 
-export function LinkButton({ className, variant = 'outlined', size = 'default', alignment = 'center', preIcon, postIcon, children, ...props }: LinkButtonProps) {
-  return <Link {...props} className={buttonVariants({ variant, size, alignment, className: `pointer-events-auto cursor-pointer ${className ?? ''}` })}>
+export function LinkButton({ className, type = 'solid', variant = 'primary', size = 'default', alignment = 'center', preIcon, postIcon, children, ...props }: LinkButtonProps) {
+  return <Link {...props} className={buttonVariants({ type, variant, size, alignment, className: `pointer-events-auto cursor-pointer ${className ?? ''}` })}>
     {preIcon}
     {children}
     {postIcon}

@@ -12,12 +12,12 @@ const requiredPackages = [
 
 export type NavLinkProps = React.ComponentPropsWithoutRef<typeof Link> & ButtonStyleProps & { active?: boolean };
 
-export function NavLink({ active = false, className, variant = 'text', ...props }: NavLinkProps) {
+export function NavLink({ active = false, className, variant = 'tertiary', ...props }: NavLinkProps) {
   return (
     <Link
       {...props}
       className={cn(
-        buttonVariants({ variant, alignment: 'left', className }),
+        buttonVariants({ type: 'ghost', variant, alignment: 'left', className }),
         'text-muted-foreground transition-colors duration-600 hover:text-primary-hover active:text-primary-active',
         active && 'bg-primary/20 text-primary hover:bg-primary/25 hover:text-primary-hover active:bg-primary/30 active:text-primary-active',
       )}

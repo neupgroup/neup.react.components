@@ -311,8 +311,8 @@ function ComposeMediaBlockControls({
       className="absolute z-10"
     >
       <div className="flex items-center gap-2">
-        <Button variant="text" size="icon"
-          type="button"
+        <Button type="ghost" variant="tertiary" size="icon"
+          htmlType="button"
           aria-label="Change image"
           onMouseDown={(event) => event.preventDefault()}
           onClick={onChange}
@@ -335,8 +335,8 @@ function ComposeMediaBlockControls({
           </svg>
         </Button>
 
-        <Button variant="text" size="icon"
-          type="button"
+        <Button type="ghost" variant="tertiary" size="icon"
+          htmlType="button"
           aria-label="Remove image block"
           onMouseDown={(event) => event.preventDefault()}
           onClick={onRemove}
@@ -366,8 +366,8 @@ function ComposeVideoBlockControls({
       className="absolute z-10"
     >
       <div className="flex items-center gap-2">
-        <Button variant="text" size="icon"
-          type="button"
+        <Button type="ghost" variant="tertiary" size="icon"
+          htmlType="button"
           aria-label="Video settings"
           aria-expanded={isSettingsOpen}
           onMouseDown={(event) => event.preventDefault()}
@@ -389,8 +389,8 @@ function ComposeVideoBlockControls({
           </svg>
         </Button>
 
-        <Button variant="text" size="icon"
-          type="button"
+        <Button type="ghost" variant="tertiary" size="icon"
+          htmlType="button"
           aria-label="Remove video block"
           onMouseDown={(event) => event.preventDefault()}
           onClick={onRemove}
@@ -477,7 +477,7 @@ function ComposeMediaTextActions({
       className={overlayClassName}
     >
       <div className={actionClassName}>
-        <Button variant="text" size="sm"
+        <Button type="ghost" variant="tertiary" size="sm"
           onMouseDown={(event) => event.preventDefault()}
           onClick={(event) => {
             event.preventDefault();
@@ -489,7 +489,7 @@ function ComposeMediaTextActions({
           {activeMode === 'alt' ? 'Save alt text' : hasAltText ? 'Edit alt text' : 'Add alt text'}
         </Button>
 
-        <Button variant="text" size="sm"
+        <Button type="ghost" variant="tertiary" size="sm"
           onMouseDown={(event) => event.preventDefault()}
           onClick={(event) => {
             event.preventDefault();

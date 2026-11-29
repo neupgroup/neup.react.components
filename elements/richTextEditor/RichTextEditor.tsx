@@ -635,7 +635,7 @@ export function RichTextEditor({
       {slashMenu && (
         <div data-slash-menu style={{ position: 'fixed', top: slashMenu.top, left: slashMenu.left }} className="z-50 w-56 border border-border bg-background p-1 shadow-lg">
           {filteredSlashOptions.map((option, index) => (
-            <Button key={option.id} variant="text" size="sm" type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => handleSlashAction(option.id)} className={`block w-full rounded px-3 py-2 text-left text-sm text-foreground hover:bg-muted ${index === activeSlashIndex ? 'bg-muted' : ''}`}>
+            <Button key={option.id} type="ghost" variant="tertiary" size="sm" htmlType="button" onMouseDown={(event) => event.preventDefault()} onClick={() => handleSlashAction(option.id)} className={`block w-full rounded px-3 py-2 text-left text-sm text-foreground hover:bg-muted ${index === activeSlashIndex ? 'bg-muted' : ''}`}>
               {option.label}
             </Button>
           ))}
@@ -646,14 +646,14 @@ export function RichTextEditor({
         <div className="absolute right-0 top-2 z-50 w-80 border border-border bg-background p-3 shadow-lg">
           <div className="mb-3 flex gap-2">
             {(['youtube', 'vimeo'] as const).map((provider) => (
-              <Button key={provider} variant="text" size="sm" type="button" onClick={() => setVideoProvider(provider)} className={videoProvider === provider ? 'bg-informatic-50 text-informatic' : ''}>{provider}</Button>
+              <Button key={provider} type="ghost" variant="tertiary" size="sm" htmlType="button" onClick={() => setVideoProvider(provider)} className={videoProvider === provider ? 'bg-informatic-50 text-informatic' : ''}>{provider}</Button>
             ))}
           </div>
           <div className="flex gap-2">
             <input value={videoUrl} onChange={(event) => setVideoUrl(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') addVideoEmbed(); }} placeholder={`Paste ${videoProvider} URL`} className="min-w-0 flex-1 border px-3 text-sm" />
-            <Button variant="text" size="sm" type="button" onClick={addVideoEmbed}>Add</Button>
+            <Button type="ghost" variant="tertiary" size="sm" htmlType="button" onClick={addVideoEmbed}>Add</Button>
           </div>
-          <Button variant="text" size="sm" type="button" onClick={() => videoInputRef.current?.click()} className="mt-3 w-full">Add local video</Button>
+          <Button type="ghost" variant="tertiary" size="sm" htmlType="button" onClick={() => videoInputRef.current?.click()} className="mt-3 w-full">Add local video</Button>
         </div>
       )}
       <input ref={videoInputRef} type="file" accept="video/*" className="hidden" onChange={(event) => {
