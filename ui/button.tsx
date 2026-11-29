@@ -11,8 +11,15 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, type = 'solid', variant = 'primary', htmlType = 'button', size = 'default', alignment = 'center', preIcon, postIcon, children, asChild = false, href: _href, ...props }, ref) => {
   const classes = buttonVariants({ type, variant, size, alignment, className })
-  const Component = asChild ? Slot : 'button'
-  return <Component ref={ref} type={asChild ? undefined : htmlType} className={classes} {...props}>{preIcon}{children}{postIcon}</Component>
+  if (asChild) {
+    const child = React.isValidElement(children)
+      ? React.cloneElement(children as React.ReactElement<{ children?: React.ReactNode }>, {}, preIcon, children.props.children, postIcon)
+      : children
+
+    return <Slot ref={ref} className={classes} {...props}>{child}</Slot>
+  }
+
+  return <button ref={ref} type={htmlType} className={classes} {...props}>{preIcon}{children}{postIcon}</button>
 })
 Button.displayName = 'Button'
 export { Button, buttonVariants }
