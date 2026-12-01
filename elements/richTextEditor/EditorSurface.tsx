@@ -14,7 +14,7 @@ export type EditorSurfaceProps = Omit<
   ariaLabel: string;
   className?: string;
   empty: boolean;
-  editorRef: RefObject<HTMLDivElement>;
+  editorRef: RefObject<HTMLDivElement | null>;
   placeholder: string;
   style?: CSSProperties;
 };
