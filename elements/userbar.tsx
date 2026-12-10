@@ -10,6 +10,7 @@ export interface UserbarProps extends HTMLAttributes<HTMLDivElement> {
   displayName: string;
   displayImage?: string | null;
   neupid: string;
+  alignment?: 'left' | 'right' | 'image';
 }
 
 function normalizeDisplayImage(displayImage?: string | null): string | undefined {
@@ -27,25 +28,32 @@ export function Userbar({
   displayName,
   displayImage,
   neupid,
+  alignment = 'right',
   className,
   ...props
 }: UserbarProps) {
   const name = displayName.trim() || 'User';
   const imageSrc = normalizeDisplayImage(displayImage);
+  const normalizedNeupId = neupid.trim().replace(/^@+/, '');
+  const imageOnly = alignment === 'image';
+  const textAlignment = alignment === 'left' ? 'text-left' : 'text-right';
+  const layoutAlignment = alignment === 'left' ? 'flex-row-reverse' : 'flex-row';
 
   return (
     <div
-      className={`group flex w-fit items-center gap-1.5 rounded-full border border-transparent py-1 pl-4 pr-0.5 transition-all duration-200 ease-out hover:border-foreground/5 hover:bg-muted/90 hover:shadow-sm ${className ?? ''}`}
+      className={`group flex w-fit items-center ${imageOnly ? 'p-0.5' : `${layoutAlignment} gap-2 py-1 ${alignment === 'left' ? 'pl-1 pr-4' : 'pl-4 pr-1'}`} rounded-full border border-transparent transition-all duration-200 ease-out hover:border-foreground/5 hover:bg-muted/90 hover:shadow-sm ${className ?? ''}`}
       {...props}
     >
-      <div className="hidden min-w-0 text-right sm:block">
-        <p className="max-w-40 truncate text-sm font-medium leading-none transition-colors group-hover:text-foreground">
-          {name}
-        </p>
-        <p className="mt-0.5 max-w-40 truncate text-xs font-normal leading-tight text-muted-foreground">
-          {neupid ? `@${neupid}` : null}
-        </p>
-      </div>
+      {!imageOnly ? (
+        <div className={`hidden min-w-0 sm:block ${textAlignment}`}>
+          <p className="max-w-40 truncate text-sm font-medium leading-none transition-colors group-hover:text-foreground">
+            {name}
+          </p>
+          <p className="mt-0.5 max-w-40 truncate text-xs font-normal leading-tight text-muted-foreground">
+            {normalizedNeupId ? `@${normalizedNeupId}` : null}
+          </p>
+        </div>
+      ) : null}
       <LetterImage
         src={imageSrc}
         initials={name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}

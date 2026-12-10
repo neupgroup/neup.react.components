@@ -60,11 +60,16 @@ const alignments: Record<alignment, string> = { left: 'justify-start', center: '
 
 // Build the common interaction, color, and sizing classes for buttons and button links.
 export function buttonVariants({ type = 'solid', variant = 'primary', size = 'default', alignment = 'center', className }: ButtonStyleProps = {}) {
+  // Keep invalid runtime props from crashing rendering when callers bypass TypeScript.
+  const styleType = styles[type] ? type : 'solid'
+  const styleVariant = styles[styleType][variant] ? variant : 'primary'
+  const buttonSize = sizes[size] ? size : 'default'
+  const buttonAlignment = alignments[alignment] ? alignment : 'center'
   return cn(
     'inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
-    styles[type][variant],
-    sizes[size],
-    alignments[alignment],
+    styles[styleType][styleVariant],
+    sizes[buttonSize],
+    alignments[buttonAlignment],
     className,
   )
 }

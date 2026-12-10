@@ -14,6 +14,8 @@ the current local implementations.
 | `header.addSidebar.v1.tsx` | Named `HeaderAddSidebarV1` | Combines `HeaderV1` and `SidebarV1`. Requires `header`, `sidebar`, and `children`. |
 | `headersidebar.v1.tsx` | Named `HeaderSidebarV1` | Delegates to `HeaderAddSidebarV1` with the same props and behavior. |
 | `header_limited.v1.tsx` | Default `HeaderLimitedV1` | Complete header with branding, navigation, and profile. No page-content slot. |
+| `header.fullScreen.v1.tsx` | Named `HeaderFullScreenV1` | Full-screen header that receives app branding through `brand` and the profile destination through `profileHref`. |
+| `header.addSidebar.fullScreen.v1.tsx` | Named `HeaderAddSidebarFullScreenV1` | Full-screen shell with sidebar and mobile navigation. Requires `brand`, `navigation`, `profileHref`, `profile`, and `children`. |
 | `header-sidebar-layout.tsx` | Default `HeaderSidebarLayout` | Complete app shell with header, profile, desktop sidebar, mobile menu, and its own `RootLayout`. |
 
 The V1 composition components accept React nodes for their slots. Supply rendered
@@ -151,6 +153,46 @@ Each navigation item has `href` and `label`. Its profile uses `href`, `username`
 `name`, and optional `image`. Navigation highlights exact paths and descendants;
 use pathname-only navigation URLs for its matching logic. On narrow screens,
 navigation scrolls horizontally and profile text is hidden below `sm`.
+
+## Pass app branding into the full-screen header
+
+`HeaderFullScreenV1` and `HeaderAddSidebarFullScreenV1` do not choose an app
+name, logo, or home URL. The caller owns the brand and passes it as the required
+`brand` React node. This keeps shared layout components reusable and prevents
+product branding from being hardcoded in `@neup/components`.
+
+In this repository, use the app's existing `Logo` component. It reads the
+configured name and logo, handles the Next.js base path, and links to `/home`:
+
+```tsx
+// app/layout.client.tsx
+import type { ReactNode } from 'react';
+import { HeaderAddSidebarFullScreenV1 } from '@neup/components/layout/header.addSidebar.fullScreen.v1';
+import type { FullScreenHeaderProfileV1 } from '@neup/components/layout/header.fullScreen.v1';
+import { Logo } from '@/components/logo';
+
+// Provide configured app branding to the reusable full-screen shell.
+export function WorkspaceShell({ children, navigation, profile }: {
+  children: ReactNode;
+  navigation: ReactNode;
+  profile: FullScreenHeaderProfileV1;
+}) {
+  return (
+    <HeaderAddSidebarFullScreenV1
+      brand={<Logo className="text-foreground" />}
+      navigation={navigation}
+      profileHref="/profile"
+      profile={profile}
+    >
+      {children}
+    </HeaderAddSidebarFullScreenV1>
+  );
+}
+```
+
+For another app, pass its own branded React node through `brand`; do not add a
+fixed app name, logo URL, or home route to the shared header. `profile` continues
+to provide the account name, profile image, and Neup ID separately.
 
 ## Use the complete responsive app shell
 

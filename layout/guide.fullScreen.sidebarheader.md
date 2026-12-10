@@ -14,21 +14,24 @@ primitives documented in `guide.md`.
 
 ## Full-screen header
 
-`HeaderFullScreenV1` renders a fixed 4rem header with the workspace link, user
-profile, and optional `actions` slot. It does not render a page frame or sidebar.
-Pass `manageHref` and a `profile` object with `displayName`, `displayImage`, and
-`neupId`; each profile value may be `null`. `actions` accepts a rendered React
-node and is placed between the workspace link and profile control.
+`HeaderFullScreenV1` renders a fixed 4rem header with app-provided branding, a
+user profile, and an optional `actions` slot. It does not render a page frame
+or sidebar. Pass `brand` as a rendered React node containing the app's logo,
+name, and home link, and pass `profileHref` as the app's profile destination.
+The `profile` object takes `displayName`, `displayImage`, and `neupId`; each
+profile value may be `null`. `actions` accepts a rendered React node and is
+placed between the brand and profile control.
 
 ```tsx
 import { HeaderFullScreenV1 } from '@neup/components/layout/header.fullScreen.v1';
 
-// Render the fixed workspace header above a custom page frame.
+// Render the fixed header with branding supplied by the app.
 export function FullScreenPage({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <HeaderFullScreenV1
-        manageHref="/manage"
+        brand={<a href="/workspace" className="font-bold">My App</a>}
+        profileHref="/account/profile"
         profile={{ displayName: 'Demo User', displayImage: null, neupId: 'demo' }}
       />
       <main className="min-h-screen pt-16">{children}</main>
@@ -47,7 +50,8 @@ appropriate equivalent so page content does not begin underneath it.
 - `children`: page content rendered in the main content area.
 - `navigation`: rendered navigation content shown in the desktop sidebar and
   mobile menu.
-- `manageHref`: destination for the workspace brand link.
+- `brand`: rendered app logo/name/link supplied by the application.
+- `profileHref`: destination for the profile control, supplied by the application.
 - `profile`: the same nullable profile values used by `HeaderFullScreenV1`.
 
 ```tsx
@@ -67,7 +71,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   return (
     <HeaderAddSidebarFullScreenV1
-      manageHref="/workspace"
+      brand={<Link href="/workspace" className="font-bold">My App</Link>}
+      profileHref="/account/profile"
       profile={{ displayName: 'Demo User', displayImage: null, neupId: 'demo' }}
       navigation={navigation}
     >
